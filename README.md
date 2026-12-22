@@ -54,19 +54,3 @@ Choose **Settings** in the planner.
 ## Report a problem
 
 Open an [issue](https://github.com/xavlios/FS25_Crop-Prep-Planner/issues) with what happened, the map you were on, and the `log.txt` from `Documents/My Games/FarmingSimulator2025`.
-
-## Development
-
-The mod is in `FS25_CropPrepPlanner/`. The tests run its Lua code against a small stand-in for the game:
-
-```
-pip install lupa==2.9
-python3 tests/test_mod.py
-```
-
-### Make a release
-
-1. On GitHub, go to **Releases** and choose **Draft a new release**.
-2. Create a tag such as `v1.0.0`, then publish.
-
-The workflow tests the mod, sets the mod version from the tag (`v1.0.0` becomes `1.0.0.0`), builds `FS25_CropPrepPlanner.zip` and adds it to the release.
