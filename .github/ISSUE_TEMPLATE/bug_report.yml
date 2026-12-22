@@ -24,7 +24,7 @@ body:
     attributes:
       label: Mod version
       description: Shown in the game's mod list.
-      placeholder: 1.0.0.0
+      placeholder: 0.1.0.0
     validations:
       required: true
   - type: input

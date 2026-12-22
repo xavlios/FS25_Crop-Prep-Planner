@@ -8,7 +8,7 @@ It is a checklist: it does not do the field work or send AI workers, and you mar
 
 ## Install
 
-1. Download `FS25_CropPrepPlanner.zip` from the [latest release](https://github.com/xavlios/FS25_Crop-Prep-Planner/releases/latest).
+1. Download `FS25_CropPrepPlanner.zip` from the [releases page](https://github.com/xavlios/FS25_Crop-Prep-Planner/releases).
 2. Put the zip, still zipped, in your mods folder: `Documents/My Games/FarmingSimulator2025/mods`
 3. Turn on **Crop Prep Planner** when you start or load a save.
 
