@@ -1,0 +1,55 @@
+name: Build mod
+
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # needed to attach the zip to the release
+    env:
+      MOD: FS25_CropPrepPlanner
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Test
+        run: |
+          pip install lupa==2.9
+          python3 tests/test_mod.py
+
+      # v1.2 becomes 1.2.0.0, the format the game expects
+      - name: Set the version from the release tag
+        if: github.event_name == 'release'
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version="${TAG#v}"
+          if [[ "$version" =~ ^[0-9]+(\.[0-9]+){0,3}$ ]]; then
+            while [[ "$version" != *.*.*.* ]]; do version="$version.0"; done
+            sed -i "s|<version>.*</version>|<version>$version</version>|" "$MOD/modDesc.xml"
+            echo "Version set to $version"
+          else
+            echo "::warning::Tag '$TAG' is not a version number, keeping the version in modDesc.xml"
+          fi
+
+      # modDesc.xml has to sit at the top level of the zip
+      - name: Create the zip
+        run: |
+          (cd "$MOD" && zip -r "../$MOD.zip" .)
+          unzip -l "$MOD.zip"
+
+      - name: Add the zip to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" "$MOD.zip" --clobber --repo "$GITHUB_REPOSITORY"

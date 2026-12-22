@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<modDesc descVersion="105">
+    <author>Outlaw Scripts</author>
+    <version>1.0.0.0</version>
+    <title>
+        <en>Crop Prep Planner</en>
+    </title>
+    <description>
+        <en><![CDATA[Pick a field, mark the jobs it needs, and choose the crop you want to plant there.
+
+- Jobs are listed in working order: plow, lime, crop cover, cultivate, plant, fertilize, roll, weed.
+- The crop list is read from the map you are playing, including modded crops.
+- Settings let you add, remove and reorder jobs, and add any crop the mod missed.
+- Plans are stored in your savegame. In multiplayer each farm has its own plans and settings.
+
+Default key: Left Shift + J (can be changed in the controls menu)]]></en>
+    </description>
+    <iconFilename>icon_cropPrepPlanner.dds</iconFilename>
+    <multiplayer supported="true"/>
+    <extraSourceFiles>
+        <sourceFile filename="scripts/CropPrepPlannerStore.lua"/>
+        <sourceFile filename="scripts/CropPrepPlannerEvents.lua"/>
+        <sourceFile filename="scripts/CropPrepPlannerDialog.lua"/>
+        <sourceFile filename="scripts/CropPrepPlannerSettingsDialog.lua"/>
+        <sourceFile filename="scripts/CropPrepPlanner.lua"/>
+    </extraSourceFiles>
+    <actions>
+        <action name="CROP_PREP_PLANNER_OPEN"/>
+    </actions>
+    <inputBinding>
+        <actionBinding action="CROP_PREP_PLANNER_OPEN">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_lshift KEY_j"/>
+        </actionBinding>
+    </inputBinding>
+    <l10n>
+        <text name="input_CROP_PREP_PLANNER_OPEN"><en>Open Crop Prep Planner</en></text>
+        <text name="fp_title"><en>Crop Prep Planner</en></text>
+        <text name="fp_settingsTitle"><en>Crop Prep Planner Settings</en></text>
+        <text name="fp_field"><en>Field</en></text>
+        <text name="fp_crop"><en>Crop to plant</en></text>
+        <text name="fp_list"><en>List to edit</en></text>
+        <text name="fp_job"><en>Job</en></text>
+        <text name="fp_status"><en>Status</en></text>
+        <text name="fp_name"><en>Name</en></text>
+        <text name="fp_statusTodo"><en>To do</en></text>
+        <text name="fp_statusDone"><en>Done</en></text>
+        <text name="fp_noCrop"><en>No crop chosen</en></text>
+        <text name="fp_fieldName"><en>Field %s (%s)</en></text>
+        <text name="fp_owned"><en>owned</en></text>
+        <text name="fp_todoCount"><en>%d to do</en></text>
+        <text name="fp_listJobs"><en>Jobs</en></text>
+        <text name="fp_listCrops"><en>Added crops</en></text>
+        <text name="fp_btnStatus"><en>Change status</en></text>
+        <text name="fp_btnClear"><en>Clear field</en></text>
+        <text name="fp_btnSettings"><en>Settings</en></text>
+        <text name="fp_btnAdd"><en>Add</en></text>
+        <text name="fp_btnRemove"><en>Remove</en></text>
+        <text name="fp_btnUp"><en>Move up</en></text>
+        <text name="fp_btnDown"><en>Move down</en></text>
+        <text name="fp_btnBack"><en>Back</en></text>
+        <text name="fp_askJob"><en>Name of the new job</en></text>
+        <text name="fp_askCrop"><en>Name of the crop to add</en></text>
+        <text name="fp_confirmRemove"><en>Remove "%s"? It is also removed from every field plan.</en></text>
+        <text name="fp_confirmClear"><en>Clear all jobs and the crop for this field?</en></text>
+        <text name="fp_nameRejected"><en>That name is already in the list, or the list is full.</en></text>
+        <text name="fp_noFields"><en>This map has no fields.</en></text>
+        <text name="fp_noFarm"><en>Join a farm to use the Crop Prep Planner.</en></text>
+    </l10n>
+</modDesc>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<GUIProfiles>
+    <Profile name="cropPrepPlannerLabel" extends="baseReference" with="anchorTopLeft">
+        <imageColor value="0 0 0 0"/>
+        <size value="200px 48px"/>
+        <textSize value="18px"/>
+        <textBold value="true"/>
+        <textColor value="$preset_fs25_colorMainLight"/>
+        <textAlignment value="left"/>
+        <textVerticalAlignment value="middle"/>
+    </Profile>
+    <Profile name="cropPrepPlannerHeader" extends="cropPrepPlannerLabel">
+        <size value="400px 32px"/>
+        <textSize value="16px"/>
+        <textUpperCase value="true"/>
+        <textColor value="$preset_colorWhite_50"/>
+    </Profile>
+    <Profile name="cropPrepPlannerSelector" extends="fs25_multiTextOption" with="anchorTopLeft">
+        <size value="540px 48px"/>
+    </Profile>
+    <Profile name="cropPrepPlannerList" extends="emptyPanel" with="anchorTopLeft pivotTopLeft"/>
+    <Profile name="cropPrepPlannerListItem" extends="baseReference" with="anchorTopStretchingX alternating">
+        <height value="36px"/>
+        <imageColor value="$preset_fs25_colorGrey"/>
+        <imageSelectedColor value="$preset_fs25_colorMainHighlight"/>
+        <alternateBackgroundColor value="$preset_fs25_colorGreyDark_50"/>
+    </Profile>
+    <Profile name="cropPrepPlannerCell" extends="baseReference" with="anchorStretchingYLeft">
+        <textSize value="17px"/>
+        <textAlignment value="left"/>
+        <textColor value="$preset_fs25_colorMainLight"/>
+        <textSelectedColor value="$preset_fs25_colorMainDark"/>
+        <textDisabledColor value="$preset_colorDisabled"/>
+    </Profile>
+    <Profile name="cropPrepPlannerSliderBox" extends="fs25_listSliderBox" with="anchorTopRight"/>
+</GUIProfiles>
