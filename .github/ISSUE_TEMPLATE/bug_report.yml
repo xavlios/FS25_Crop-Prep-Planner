@@ -1,0 +1,62 @@
+name: Bug report
+description: Something is broken, looks wrong, or a crop is missing
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Say what went wrong and what you expected instead. Screenshots help, and you can drag them in here.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can I make it happen?
+      placeholder: |
+        1. Stand on field 12 and press Left Shift + J
+        2. Open Settings and add a job
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: mod-version
+    attributes:
+      label: Mod version
+      description: Shown in the game's mod list.
+      placeholder: 1.0.0.0
+    validations:
+      required: true
+  - type: input
+    id: map
+    attributes:
+      label: Map
+      description: For a modded map, add its version or a link.
+      placeholder: Riverbend Springs
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: How were you playing?
+      options:
+        - Single player
+        - Multiplayer, I was the host
+        - Multiplayer, I joined someone else
+        - Dedicated server
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: log.txt
+      description: >-
+        Close the game, then drag in log.txt from Documents/My Games/FarmingSimulator2025.
+        Issues are public, and the log can show your Windows user name, so check it first.
+    validations:
+      required: true
+  - type: textarea
+    id: mods
+    attributes:
+      label: Other mods
+      description: Does it still happen with only this mod turned on? If not, list the other mods you use.

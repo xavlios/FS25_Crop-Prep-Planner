@@ -51,6 +51,6 @@ Choose **Settings** in the planner.
 - Plans and settings are stored in `cropPrepPlanner.xml` inside each savegame.
 - In multiplayer, every farm has its own plans and settings. The server checks each change and only lets players edit the plans of their own farm.
 
-## Report a problem
+## Report a problem or suggest a feature
 
-Open an [issue](https://github.com/xavlios/FS25_Crop-Prep-Planner/issues) with what happened, the map you were on, and the `log.txt` from `Documents/My Games/FarmingSimulator2025`.
+[Open an issue](https://github.com/xavlios/FS25_Crop-Prep-Planner/issues/new/choose) and pick **Bug report** or **Feature request**. For bugs, have the `log.txt` from `Documents/My Games/FarmingSimulator2025` ready.
