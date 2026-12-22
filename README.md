@@ -18,12 +18,12 @@ Use the zip attached to the release, not GitHub's "Source code" zip. Keep its fi
 
 Open the game menu and choose the **Crop Prep Planner** tab on the left, right below the map. **Left Shift + J** opens it directly, and you can change that key in the game's controls menu.
 
-![The planner page with the lists on the left and the field map on the right](docs/images/planner.png)
+![In-game screenshot of the planner page: field 3 is selected, with its crop and jobs on the left and the map on the right](docs/images/planner.png)
 
 - **Map:** click a field to select it. Drag to move the map and scroll to zoom. The selected field has a green outline, and fields with jobs left to do have an orange one.
 - **Field:** the same choice as a list, and the way to pick a field with a gamepad. Your own fields are listed first, with the number of jobs left to do. The page opens on the field you are standing or driving on.
 - **Crop:** the crops that can be sown on the map you are playing, including modded crops.
-- **Jobs:** double-click a job, or select it and choose **Change status**, to switch it between blank, To do and Done.
+- **Jobs:** double-click a job, or select it and choose **Change status**, to switch it between blank, To do and Done. **Clear field** resets the jobs and the crop for the selected field.
 
 The default jobs, in order:
 
@@ -42,10 +42,10 @@ Choose **Settings** at the bottom of the page.
 
 ![The settings window with the job list being reordered](docs/images/settings.png)
 
+*This image is an illustration. The window looks a little different in the game.*
+
 - **Jobs:** add, remove, or move jobs up and down.
 - **Added crops:** add a crop the mod missed. It shows up in the crop list for every field. This is only a label and does not make the crop plantable on the map.
-
-*The window images above are illustrations, not in-game screenshots. The game's own style will look a little different.*
 
 ## Saves and multiplayer
 
