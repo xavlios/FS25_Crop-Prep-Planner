@@ -1,26 +1,28 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <modDesc descVersion="105">
     <author>Outlaw Scripts</author>
-    <version>0.1.0.0</version>
+    <version>0.2.0.0</version>
     <title>
         <en>Crop Prep Planner</en>
     </title>
     <description>
-        <en><![CDATA[Pick a field, mark the jobs it needs, and choose the crop you want to plant there.
+        <en><![CDATA[Adds a page to the game menu, next to the map. Click a field, mark the jobs it needs, and choose the crop you want to plant there.
 
 - Jobs are listed in working order: plow, lime, crop cover, cultivate, plant, fertilize, roll, weed.
 - The crop list is read from the map you are playing, including modded crops.
 - Settings let you add, remove and reorder jobs, and add any crop the mod missed.
-- Plans are stored in your savegame. In multiplayer each farm has its own plans and settings.
+- The map outlines the field you picked and every field with jobs left to do.
+- Plans are stored in your savegame.
+- Multiplayer: each farm has its own plans and settings, kept in sync for everyone on that farm.
 
-Default key: Left Shift + J (can be changed in the controls menu)]]></en>
+Shortcut: Left Shift + J (can be changed in the controls menu)]]></en>
     </description>
     <iconFilename>icon_cropPrepPlanner.dds</iconFilename>
     <multiplayer supported="true"/>
     <extraSourceFiles>
         <sourceFile filename="scripts/CropPrepPlannerStore.lua"/>
         <sourceFile filename="scripts/CropPrepPlannerEvents.lua"/>
-        <sourceFile filename="scripts/CropPrepPlannerDialog.lua"/>
+        <sourceFile filename="scripts/CropPrepPlannerPage.lua"/>
         <sourceFile filename="scripts/CropPrepPlannerSettingsDialog.lua"/>
         <sourceFile filename="scripts/CropPrepPlanner.lua"/>
     </extraSourceFiles>
@@ -37,7 +39,7 @@ Default key: Left Shift + J (can be changed in the controls menu)]]></en>
         <text name="fp_title"><en>Crop Prep Planner</en></text>
         <text name="fp_settingsTitle"><en>Crop Prep Planner Settings</en></text>
         <text name="fp_field"><en>Field</en></text>
-        <text name="fp_crop"><en>Crop to plant</en></text>
+        <text name="fp_crop"><en>Crop</en></text>
         <text name="fp_list"><en>List to edit</en></text>
         <text name="fp_job"><en>Job</en></text>
         <text name="fp_status"><en>Status</en></text>
@@ -63,6 +65,7 @@ Default key: Left Shift + J (can be changed in the controls menu)]]></en>
         <text name="fp_confirmRemove"><en>Remove "%s"? It is also removed from every field plan.</en></text>
         <text name="fp_confirmClear"><en>Clear all jobs and the crop for this field?</en></text>
         <text name="fp_nameRejected"><en>That name is already in the list, or the list is full.</en></text>
+        <text name="fp_hint"><en>Click a field on the map to select it. Green outline: selected field. Orange outline: jobs left to do.</en></text>
         <text name="fp_noFields"><en>This map has no fields.</en></text>
         <text name="fp_noFarm"><en>Join a farm to use the Crop Prep Planner.</en></text>
     </l10n>

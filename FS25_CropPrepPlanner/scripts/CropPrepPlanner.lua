@@ -11,12 +11,62 @@ function CropPrepPlanner:loadMap()
         CropPrepPlannerStore.load(directory .. "/" .. CropPrepPlanner.FILE_NAME)
     end
 
+    if g_dedicatedServer ~= nil then
+        return -- nobody looks at the screen there, the server only keeps and shares the plans
+    end
+
     g_gui:loadProfiles(CropPrepPlanner.dir .. "gui/guiProfiles.xml")
-    CropPrepPlanner.dialog = CropPrepPlannerDialog.new()
-    g_gui:loadGui(CropPrepPlanner.dir .. "gui/CropPrepPlannerDialog.xml", "CropPrepPlannerDialog", CropPrepPlanner.dialog)
     CropPrepPlanner.settingsDialog = CropPrepPlannerSettingsDialog.new()
     g_gui:loadGui(CropPrepPlanner.dir .. "gui/CropPrepPlannerSettingsDialog.xml", "CropPrepPlannerSettingsDialog",
         CropPrepPlanner.settingsDialog)
+    CropPrepPlanner.page = CropPrepPlannerPage.new()
+    g_gui:loadGui(CropPrepPlanner.dir .. "gui/CropPrepPlannerPage.xml", CropPrepPlannerPage.NAME, CropPrepPlanner.page,
+        true)
+    CropPrepPlanner.page:setIngameMap(g_inGameMenu.baseIngameMap or g_currentMission.hud.ingameMap)
+    CropPrepPlanner.addMenuPage(CropPrepPlanner.page)
+
+    g_messageCenter:subscribe(MessageType.PLAYER_FARM_CHANGED, CropPrepPlanner.refreshViews, CropPrepPlanner)
+end
+
+function CropPrepPlanner:deleteMap()
+    g_messageCenter:unsubscribeAll(CropPrepPlanner)
+    CropPrepPlannerStore.reset()
+end
+
+-- Adds the page to the tabs of the game menu, right below the map.
+function CropPrepPlanner.addMenuPage(page)
+    local menu, paging, name = g_inGameMenu, g_inGameMenu.pagingElement, CropPrepPlannerPage.NAME
+
+    local position = 1
+    for i, element in ipairs(paging.elements) do
+        if element == menu.pageMapOverview then
+            position = i + 1
+        end
+    end
+
+    -- the game appends new pages, so each of its lists has to be reordered
+    local function moveToPosition(list, isPage)
+        for i, entry in ipairs(list) do
+            if isPage(entry) then
+                table.insert(list, math.min(position, #list), table.remove(list, i))
+                return
+            end
+        end
+    end
+
+    menu.controlIDs[name] = nil
+    menu[name] = page
+    paging:addElement(page)
+    menu:exposeControlsAsFields(name)
+    moveToPosition(paging.elements, function(entry) return entry == page end)
+    moveToPosition(paging.pages, function(entry) return entry.element == page end)
+    paging:updateAbsolutePosition()
+    paging:updatePageMapping()
+
+    menu:registerPage(page, nil, function() return true end)
+    menu:addPageTab(page, CropPrepPlanner.dir .. "gui/menuIcon.dds", GuiUtils.getUVs({ 0, 0, 1024, 1024 }))
+    moveToPosition(menu.pageFrames, function(entry) return entry == page end)
+    menu:rebuildTabList()
 end
 
 function CropPrepPlanner.saveToSavegame(missionInfo)
@@ -54,6 +104,13 @@ function CropPrepPlanner.getFields(farmId)
     return fields
 end
 
+-- Field on the land at this position, or nil.
+function CropPrepPlanner.getFieldIdAt(x, z)
+    local farmland = g_farmlandManager:getFarmlandAtWorldPosition(x, z)
+    local field = farmland ~= nil and farmland:getField() or nil
+    return field ~= nil and field:getId() or nil
+end
+
 -- Field the player stands or drives on, or nil.
 function CropPrepPlanner.getFieldIdAtPlayer()
     if g_localPlayer == nil then
@@ -65,13 +122,14 @@ function CropPrepPlanner.getFieldIdAtPlayer()
         return nil
     end
     local x, _, z = getWorldTranslation(node)
-    local farmland = g_farmlandManager:getFarmlandAtWorldPosition(x, z)
-    local field = farmland ~= nil and farmland:getField() or nil
-    return field ~= nil and field:getId() or nil
+    return CropPrepPlanner.getFieldIdAt(x, z)
 end
 
--- Called by the dialogs. Runs directly on the host, otherwise asks the server.
+-- Called by the page and the settings. Runs directly on the host, otherwise asks the server.
 function CropPrepPlanner.request(action, fieldId, id, text)
+    if CropPrepPlanner.getFarmId() == FarmManager.SPECTATOR_FARM_ID then
+        return
+    end
     if g_server ~= nil then
         CropPrepPlanner.applyOnServer(CropPrepPlanner.getFarmId(), action, fieldId, id, text)
     else
@@ -82,33 +140,23 @@ end
 function CropPrepPlanner.applyOnServer(farmId, action, fieldId, id, text)
     if CropPrepPlannerStore.apply(farmId, action, fieldId, id, text) then
         g_server:broadcastEvent(CropPrepPlannerStateEvent.new(farmId))
-        CropPrepPlanner.refreshDialogs()
+        CropPrepPlanner.refreshViews()
     end
 end
 
-function CropPrepPlanner.refreshDialogs()
-    for _, dialog in pairs({ CropPrepPlanner.dialog, CropPrepPlanner.settingsDialog }) do
-        if dialog.isShown then
-            dialog:refresh()
+function CropPrepPlanner.refreshViews()
+    for _, view in pairs({ CropPrepPlanner.page, CropPrepPlanner.settingsDialog }) do
+        if view.isShown then
+            view:refresh()
         end
     end
 end
 
 function CropPrepPlanner.open()
-    if g_gui:getIsGuiVisible() then
-        return
+    if not g_gui:getIsGuiVisible() then
+        g_gui:changeScreen(nil, InGameMenu)
+        g_inGameMenu:goToPage(CropPrepPlanner.page)
     end
-    local message = nil
-    if CropPrepPlanner.getFarmId() == FarmManager.SPECTATOR_FARM_ID then
-        message = "fp_noFarm"
-    elseif next(g_fieldManager:getFields()) == nil then
-        message = "fp_noFields"
-    end
-    if message ~= nil then
-        InfoDialog.show(g_i18n:getText(message))
-        return
-    end
-    g_gui:showDialog("CropPrepPlannerDialog")
 end
 
 function CropPrepPlanner.registerInput(playerInput, superFunc, ...)

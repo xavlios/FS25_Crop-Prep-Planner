@@ -2,7 +2,7 @@
 
 # Crop Prep Planner
 
-A Farming Simulator 25 mod for planning field work. Pick a field, mark the jobs it needs, and choose the crop you want to plant there.
+A Farming Simulator 25 mod for planning field work. It adds a page to the game menu where you click a field on the map, mark the jobs it needs, and choose the crop you want to plant there.
 
 It is a checklist: it does not do the field work or send AI workers, and you mark jobs as done yourself.
 
@@ -16,12 +16,13 @@ Use the zip attached to the release, not GitHub's "Source code" zip. Keep its fi
 
 ## Plan a field
 
-Press **Left Shift + J** to open the planner. You can change the key in the game's controls menu.
+Open the game menu and choose the **Crop Prep Planner** tab on the left, right below the map. **Left Shift + J** opens it directly, and you can change that key in the game's controls menu.
 
-![The planner window with a field, a crop and the job list](docs/images/planner.png)
+![The planner page with the lists on the left and the field map on the right](docs/images/planner.png)
 
-- **Field:** opens on the field you are standing or driving on. Your own fields are listed first, with the number of jobs left to do.
-- **Crop to plant:** the crops that can be sown on the map you are playing, including modded crops.
+- **Map:** click a field to select it. Drag to move the map and scroll to zoom. The selected field has a green outline, and fields with jobs left to do have an orange one.
+- **Field:** the same choice as a list, and the way to pick a field with a gamepad. Your own fields are listed first, with the number of jobs left to do. The page opens on the field you are standing or driving on.
+- **Crop:** the crops that can be sown on the map you are playing, including modded crops.
 - **Jobs:** double-click a job, or select it and choose **Change status**, to switch it between blank, To do and Done.
 
 The default jobs, in order:
@@ -37,7 +38,7 @@ The default jobs, in order:
 
 ## Change the lists
 
-Choose **Settings** in the planner.
+Choose **Settings** at the bottom of the page.
 
 ![The settings window with the job list being reordered](docs/images/settings.png)
 
@@ -49,7 +50,9 @@ Choose **Settings** in the planner.
 ## Saves and multiplayer
 
 - Plans and settings are stored in `cropPrepPlanner.xml` inside each savegame.
-- In multiplayer, every farm has its own plans and settings. The server checks each change and only lets players edit the plans of their own farm.
+- The mod works on hosted games and dedicated servers. The server needs the mod, and so does everyone who joins, all with the same version.
+- Changes show up right away for everyone on the same farm, and players who join later get the current plans.
+- Every farm has its own plans and settings. The server checks each change and only lets players edit the plans of their own farm.
 
 ## Report a problem or suggest a feature
 

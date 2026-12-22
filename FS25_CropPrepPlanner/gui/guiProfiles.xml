@@ -33,4 +33,33 @@
         <textDisabledColor value="$preset_colorDisabled"/>
     </Profile>
     <Profile name="cropPrepPlannerSliderBox" extends="fs25_listSliderBox" with="anchorTopRight"/>
+    <Profile name="cropPrepPlannerPageSliderBox" extends="fs25_listSliderBox" with="anchorTopLeft"/>
+    <Profile name="cropPrepPlannerHint" extends="cropPrepPlannerLabel">
+        <size value="590px 60px"/>
+        <textSize value="16px"/>
+        <textBold value="false"/>
+        <textMaxNumLines value="3"/>
+        <textVerticalAlignment value="top"/>
+    </Profile>
+    <Profile name="cropPrepPlannerHeaderIcon" extends="baseReference" with="anchorMiddleCenter">
+        <size value="50px 50px"/>
+        <imageSliceId value="gui.icon_ingameMenu_contracts"/>
+        <imageColor value="$preset_fs25_colorMainDark"/>
+    </Profile>
+    <Profile name="cropPrepPlannerMapFrameLeft" extends="fs25_fullScreenBackground" with="pivotMiddleLeft">
+        <height value="100%"/>
+        <width value="870px"/>
+    </Profile>
+    <Profile name="cropPrepPlannerMapFrameRight" extends="fs25_fullScreenBackground" with="pivotMiddleRight">
+        <height value="100%"/>
+        <width value="200px"/>
+    </Profile>
+    <Profile name="cropPrepPlannerMapFrameTop" extends="fs25_fullScreenBackground" with="pivotTopCenter">
+        <width value="100%"/>
+        <height value="230px"/>
+    </Profile>
+    <Profile name="cropPrepPlannerMapFrameBottom" extends="fs25_fullScreenBackground" with="pivotBottomCenter">
+        <width value="100%"/>
+        <height value="80px"/>
+    </Profile>
 </GUIProfiles>

@@ -16,7 +16,7 @@ CropPrepPlannerStore.DEFAULT_JOBS = {
 }
 
 CropPrepPlannerStore.ACTION = {
-    CYCLE_JOB = 1, -- fieldId, id = job
+    SET_JOB = 1, -- fieldId, id = job, text = "0" blank / "1" to do / "2" done
     SET_CROP = 2, -- fieldId, text = crop key
     CLEAR_FIELD = 3, -- fieldId
     ADD_JOB = 4, -- text
@@ -174,19 +174,14 @@ function CropPrepPlannerStore.apply(farmId, action, fieldId, id, text)
     local A = CropPrepPlannerStore.ACTION
     local state = CropPrepPlannerStore.getState(farmId)
 
-    if action == A.CYCLE_JOB then
+    if action == A.SET_JOB then
         local plan = getPlan(state, fieldId)
-        if plan == nil or findJob(state, id) == nil then
+        local status = tonumber(text)
+        if plan == nil or findJob(state, id) == nil or (status ~= 0 and status ~= CropPrepPlannerStore.STATUS_TODO
+            and status ~= CropPrepPlannerStore.STATUS_DONE) then
             return false
         end
-        local status = plan.jobs[id]
-        if status == nil then
-            plan.jobs[id] = CropPrepPlannerStore.STATUS_TODO
-        elseif status == CropPrepPlannerStore.STATUS_TODO then
-            plan.jobs[id] = CropPrepPlannerStore.STATUS_DONE
-        else
-            plan.jobs[id] = nil
-        end
+        plan.jobs[id] = status ~= 0 and status or nil
         return true
     elseif action == A.SET_CROP then
         local plan = getPlan(state, fieldId)

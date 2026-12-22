@@ -132,6 +132,6 @@ function CropPrepPlannerStateEvent:readStream(streamId, connection)
 
     if connection:getIsServer() then -- ignore state sent by a client
         CropPrepPlannerStore.farms[farmId] = state
-        CropPrepPlanner.refreshDialogs()
+        CropPrepPlanner.refreshViews()
     end
 end

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<GUI name="cropPrepPlannerPage">
+    <InGameMap id="ingameMap" profile="ingameMapOverview" cursorId="mapCursor" onClickMap="onClickMap" onDrawPostIngameMap="onDrawPostIngameMap"/>
+    <Bitmap profile="ingameMapCursor" id="mapCursor" visible="false"/>
+    <!-- the map fills the screen, these four cover it up to its window on the right -->
+    <ThreePartBitmap profile="cropPrepPlannerMapFrameLeft" id="mapFrameLeft"/>
+    <ThreePartBitmap profile="cropPrepPlannerMapFrameRight" id="mapFrameRight"/>
+    <ThreePartBitmap profile="cropPrepPlannerMapFrameTop" id="mapFrameTop"/>
+    <ThreePartBitmap profile="cropPrepPlannerMapFrameBottom" id="mapFrameBottom"/>
+
+    <GuiElement profile="fs25_menuContainer">
+        <GuiElement profile="fs25_menuHeaderPanel">
+            <Bitmap profile="fs25_menuHeaderIconBg">
+                <Bitmap profile="cropPrepPlannerHeaderIcon"/>
+            </Bitmap>
+            <Text profile="fs25_menuHeaderTitle" text="$l10n_fp_title" size="600px 32px"/>
+        </GuiElement>
+
+        <Text profile="cropPrepPlannerLabel" text="$l10n_fp_field" position="0px 0px" size="140px 48px"/>
+        <MultiTextOption profile="cropPrepPlannerSelector" id="fieldSelector" position="140px 0px" size="450px 48px" onClick="onFieldChanged"/>
+        <Text profile="cropPrepPlannerLabel" text="$l10n_fp_crop" position="0px -60px" size="140px 48px"/>
+        <MultiTextOption profile="cropPrepPlannerSelector" id="cropSelector" position="140px -60px" size="450px 48px" onClick="onCropChanged"/>
+
+        <Text profile="cropPrepPlannerHeader" text="$l10n_fp_job" position="55px -125px" size="350px 32px"/>
+        <Text profile="cropPrepPlannerHeader" text="$l10n_fp_status" position="450px -125px" size="120px 32px"/>
+        <SmoothList id="jobList" profile="cropPrepPlannerList" position="0px -160px" size="575px 504px" onDoubleClick="onDoubleClick">
+            <ListItem profile="cropPrepPlannerListItem">
+                <Text profile="cropPrepPlannerCell" position="15px 0px" size="40px 36px" name="number"/>
+                <Text profile="cropPrepPlannerCell" position="55px 0px" size="385px 36px" name="name"/>
+                <Text profile="cropPrepPlannerCell" position="450px 0px" size="120px 36px" name="status"/>
+            </ListItem>
+        </SmoothList>
+        <ThreePartBitmap profile="cropPrepPlannerPageSliderBox" position="584px -160px" size="6px 504px">
+            <Slider profile="fs25_listSlider" dataElementId="jobList"/>
+        </ThreePartBitmap>
+        <Text profile="cropPrepPlannerHint" id="hintText" text="$l10n_fp_hint" position="0px -680px"/>
+    </GuiElement>
+</GUI>

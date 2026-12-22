@@ -14,7 +14,7 @@ body:
     attributes:
       label: How can I make it happen?
       placeholder: |
-        1. Stand on field 12 and press Left Shift + J
+        1. Open the Crop Prep Planner tab and click field 12
         2. Open Settings and add a job
         3. ...
     validations:
@@ -24,7 +24,7 @@ body:
     attributes:
       label: Mod version
       description: Shown in the game's mod list.
-      placeholder: 0.1.0.0
+      placeholder: 0.2.0.0
     validations:
       required: true
   - type: input
