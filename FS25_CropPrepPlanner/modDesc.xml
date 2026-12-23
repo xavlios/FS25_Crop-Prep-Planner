@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
-<modDesc descVersion="105">
+<modDesc descVersion="117">
     <author>Outlaw Scripts</author>
-    <version>0.2.0.0</version>
+    <version>1.0.0.0</version>
     <title>
         <en>Crop Prep Planner</en>
+        <de>Crop Prep Planner</de>
     </title>
     <description>
         <en><![CDATA[Adds a page to the game menu, next to the map. Click a field, mark the jobs it needs, and choose the crop you want to plant there.
@@ -15,7 +16,17 @@
 - Plans are stored in your savegame.
 - Multiplayer: each farm has its own plans and settings, kept in sync for everyone on that farm.
 
-Shortcut: Left Shift + J (can be changed in the controls menu)]]></en>
+Shortcut: Right Ctrl + P (can be changed in the controls menu)]]></en>
+        <de><![CDATA[Fügt dem Spielmenü eine Seite neben der Karte hinzu. Klicke auf ein Feld, markiere die nötigen Aufgaben und wähle die Frucht, die du dort anbauen möchtest.
+
+- Die Aufgaben stehen in Arbeitsreihenfolge: Pflügen, Kalken, Zwischenfrucht, Grubbern, Säen, Düngen, Walzen, Unkraut entfernen.
+- Die Fruchtliste wird von der gespielten Karte gelesen, auch mit Früchten aus Mods.
+- In den Einstellungen kannst du Aufgaben hinzufügen, entfernen und sortieren sowie fehlende Früchte ergänzen.
+- Die Karte umrandet das ausgewählte Feld und alle Felder mit offenen Aufgaben.
+- Die Pläne werden im Spielstand gespeichert.
+- Mehrspieler: Jeder Hof hat eigene Pläne und Einstellungen, die für alle Spieler des Hofs synchronisiert werden.
+
+Tastenkürzel: Rechte Strg + P (kann in den Steuerungseinstellungen geändert werden)]]></de>
     </description>
     <iconFilename>icon_cropPrepPlanner.dds</iconFilename>
     <multiplayer supported="true"/>
@@ -31,42 +42,8 @@ Shortcut: Left Shift + J (can be changed in the controls menu)]]></en>
     </actions>
     <inputBinding>
         <actionBinding action="CROP_PREP_PLANNER_OPEN">
-            <binding device="KB_MOUSE_DEFAULT" input="KEY_lshift KEY_j"/>
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_rctrl KEY_p"/>
         </actionBinding>
     </inputBinding>
-    <l10n>
-        <text name="input_CROP_PREP_PLANNER_OPEN"><en>Open Crop Prep Planner</en></text>
-        <text name="fp_title"><en>Crop Prep Planner</en></text>
-        <text name="fp_settingsTitle"><en>Crop Prep Planner Settings</en></text>
-        <text name="fp_field"><en>Field</en></text>
-        <text name="fp_crop"><en>Crop</en></text>
-        <text name="fp_list"><en>List to edit</en></text>
-        <text name="fp_job"><en>Job</en></text>
-        <text name="fp_status"><en>Status</en></text>
-        <text name="fp_name"><en>Name</en></text>
-        <text name="fp_statusTodo"><en>To do</en></text>
-        <text name="fp_statusDone"><en>Done</en></text>
-        <text name="fp_noCrop"><en>No crop chosen</en></text>
-        <text name="fp_fieldName"><en>Field %s (%s)</en></text>
-        <text name="fp_owned"><en>owned</en></text>
-        <text name="fp_todoCount"><en>%d to do</en></text>
-        <text name="fp_listJobs"><en>Jobs</en></text>
-        <text name="fp_listCrops"><en>Added crops</en></text>
-        <text name="fp_btnStatus"><en>Change status</en></text>
-        <text name="fp_btnClear"><en>Clear field</en></text>
-        <text name="fp_btnSettings"><en>Settings</en></text>
-        <text name="fp_btnAdd"><en>Add</en></text>
-        <text name="fp_btnRemove"><en>Remove</en></text>
-        <text name="fp_btnUp"><en>Move up</en></text>
-        <text name="fp_btnDown"><en>Move down</en></text>
-        <text name="fp_btnBack"><en>Back</en></text>
-        <text name="fp_askJob"><en>Name of the new job</en></text>
-        <text name="fp_askCrop"><en>Name of the crop to add</en></text>
-        <text name="fp_confirmRemove"><en>Remove "%s"? It is also removed from every field plan.</en></text>
-        <text name="fp_confirmClear"><en>Clear all jobs and the crop for this field?</en></text>
-        <text name="fp_nameRejected"><en>That name is already in the list, or the list is full.</en></text>
-        <text name="fp_hint"><en>Click a field on the map to select it. Green outline: selected field. Orange outline: jobs left to do.</en></text>
-        <text name="fp_noFields"><en>This map has no fields.</en></text>
-        <text name="fp_noFarm"><en>Join a farm to use the Crop Prep Planner.</en></text>
-    </l10n>
+    <l10n filenamePrefix="translations/translation"/>
 </modDesc>

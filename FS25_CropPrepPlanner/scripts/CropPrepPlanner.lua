@@ -1,14 +1,19 @@
 -- Entry point: loading, saving, key binding and passing changes to the server.
 CropPrepPlanner = {}
 CropPrepPlanner.dir = g_currentModDirectory
-CropPrepPlanner.FILE_NAME = "cropPrepPlanner.xml"
+CropPrepPlanner.SAVE_FOLDER = "/FS25_CropPrepPlanner"
+CropPrepPlanner.FILE_NAME = "/cropPrepPlanner.xml"
 
 function CropPrepPlanner:loadMap()
     CropPrepPlannerStore.reset()
 
     local directory = g_currentMission.missionInfo.savegameDirectory
     if g_server ~= nil and directory ~= nil then
-        CropPrepPlannerStore.load(directory .. "/" .. CropPrepPlanner.FILE_NAME)
+        local path = directory .. CropPrepPlanner.SAVE_FOLDER .. CropPrepPlanner.FILE_NAME
+        if not fileExists(path) then
+            path = directory .. CropPrepPlanner.FILE_NAME -- savegames from version 0.2 and older
+        end
+        CropPrepPlannerStore.load(path)
     end
 
     if g_dedicatedServer ~= nil then
@@ -70,8 +75,12 @@ function CropPrepPlanner.addMenuPage(page)
 end
 
 function CropPrepPlanner.saveToSavegame(missionInfo)
-    if g_server ~= nil and missionInfo.isValid and missionInfo.savegameDirectory ~= nil then
-        CropPrepPlannerStore.save(missionInfo.savegameDirectory .. "/" .. CropPrepPlanner.FILE_NAME)
+    -- no farm state means the planner was never opened, so there is nothing to write
+    if g_server ~= nil and missionInfo.isValid and missionInfo.savegameDirectory ~= nil
+        and next(CropPrepPlannerStore.farms) ~= nil then
+        local folder = missionInfo.savegameDirectory .. CropPrepPlanner.SAVE_FOLDER
+        createFolder(folder)
+        CropPrepPlannerStore.save(folder .. CropPrepPlanner.FILE_NAME)
     end
 end
 

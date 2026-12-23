@@ -12,11 +12,13 @@ It is a checklist: it does not do the field work or send AI workers, and you mar
 2. Put the zip, still zipped, in your mods folder: `Documents/My Games/FarmingSimulator2025/mods`
 3. Turn on **Crop Prep Planner** when you start or load a save.
 
+The mod needs game version 1.26 or newer and is available in English and German.
+
 Use the zip attached to the release, not GitHub's "Source code" zip. Keep its file name, because the game only accepts letters, numbers and underscores in mod names.
 
 ## Plan a field
 
-Open the game menu and choose the **Crop Prep Planner** tab on the left, right below the map. **Left Shift + J** opens it directly, and you can change that key in the game's controls menu.
+Open the game menu and choose the **Crop Prep Planner** tab on the left, right below the map. **Right Ctrl + P** opens it directly, and you can change that key in the game's controls menu.
 
 ![In-game screenshot of the planner page: field 3 is selected, with its crop and jobs on the left and the map on the right](docs/images/planner.png)
 
@@ -49,7 +51,7 @@ Choose **Settings** at the bottom of the page.
 
 ## Saves and multiplayer
 
-- Plans and settings are stored in `cropPrepPlanner.xml` inside each savegame.
+- Plans and settings are stored in `FS25_CropPrepPlanner/cropPrepPlanner.xml` inside each savegame.
 - The mod works on hosted games and dedicated servers. The server needs the mod, and so does everyone who joins, all with the same version.
 - Changes show up right away for everyone on the same farm, and players who join later get the current plans.
 - Every farm has its own plans and settings. The server checks each change and only lets players edit the plans of their own farm.

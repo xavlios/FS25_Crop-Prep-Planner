@@ -155,7 +155,7 @@ function CropPrepPlannerPage:populateCellForItemInSection(list, section, index, 
     local job = self.state.jobs[index]
     local plan = self:getPlan()
 
-    local name = job.name
+    local name = CropPrepPlannerStore.getJobTitle(job)
     local cropTitle = CropPrepPlannerStore.getCropTitle(self.state, plan.crop)
     if job.id == CropPrepPlannerStore.PLANT_JOB_ID and cropTitle ~= nil then
         name = name .. ": " .. cropTitle

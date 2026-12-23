@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<l10n>
+    <texts>
+        <text name="input_CROP_PREP_PLANNER_OPEN" text="Crop Prep Planner öffnen"/>
+        <text name="fp_title" text="Crop Prep Planner"/>
+        <text name="fp_settingsTitle" text="Crop Prep Planner: Einstellungen"/>
+        <text name="fp_field" text="Feld"/>
+        <text name="fp_crop" text="Frucht"/>
+        <text name="fp_list" text="Liste bearbeiten"/>
+        <text name="fp_job" text="Aufgabe"/>
+        <text name="fp_status" text="Status"/>
+        <text name="fp_name" text="Name"/>
+        <text name="fp_statusTodo" text="Offen"/>
+        <text name="fp_statusDone" text="Erledigt"/>
+        <text name="fp_noCrop" text="Keine Frucht gewählt"/>
+        <text name="fp_fieldName" text="Feld %s (%s)"/>
+        <text name="fp_owned" text="eigenes"/>
+        <text name="fp_todoCount" text="%d offen"/>
+        <text name="fp_listJobs" text="Aufgaben"/>
+        <text name="fp_listCrops" text="Hinzugefügte Früchte"/>
+        <text name="fp_btnStatus" text="Status ändern"/>
+        <text name="fp_btnClear" text="Feld leeren"/>
+        <text name="fp_btnSettings" text="Einstellungen"/>
+        <text name="fp_btnAdd" text="Hinzufügen"/>
+        <text name="fp_btnRemove" text="Entfernen"/>
+        <text name="fp_btnUp" text="Nach oben"/>
+        <text name="fp_btnDown" text="Nach unten"/>
+        <text name="fp_btnBack" text="Zurück"/>
+        <text name="fp_askJob" text="Name der neuen Aufgabe"/>
+        <text name="fp_askCrop" text="Name der neuen Frucht"/>
+        <text name="fp_confirmRemove" text="„%s“ entfernen? Der Eintrag wird auch aus allen Feldplänen entfernt."/>
+        <text name="fp_confirmClear" text="Alle Aufgaben und die Frucht für dieses Feld zurücksetzen?"/>
+        <text name="fp_nameRejected" text="Dieser Name ist bereits in der Liste oder die Liste ist voll."/>
+        <text name="fp_hint" text="Klicke auf ein Feld auf der Karte, um es auszuwählen. Grüner Rand: ausgewähltes Feld. Oranger Rand: offene Aufgaben."/>
+        <text name="fp_noFields" text="Diese Karte hat keine Felder."/>
+        <text name="fp_noFarm" text="Tritt einem Hof bei, um den Crop Prep Planner zu nutzen."/>
+        <text name="fp_job1" text="Pflügen"/>
+        <text name="fp_job2" text="Kalken (pH)"/>
+        <text name="fp_job3" text="Zwischenfrucht"/>
+        <text name="fp_job4" text="Grubbern"/>
+        <text name="fp_job5" text="Frucht säen"/>
+        <text name="fp_job6" text="Düngen (Stickstoff)"/>
+        <text name="fp_job7" text="Walzen"/>
+        <text name="fp_job8" text="Unkraut entfernen"/>
+    </texts>
+</l10n>

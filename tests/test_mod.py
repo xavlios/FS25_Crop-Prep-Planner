@@ -1,11 +1,19 @@
 # Runs the mod's Lua against a small stand-in for the game. Needs: pip install lupa==2.9
 import os
+import re
 import xml.etree.ElementTree as ET
 from lupa.lua51 import LuaRuntime
 
 M = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'FS25_CropPrepPlanner', '')
 MODDESC = ET.parse(M + 'modDesc.xml')
-L10N = {t.get('name'): t.find('en').text for t in MODDESC.iter('text')}
+TEXTS = {lang: {t.get('name'): t.get('text') for t in ET.parse(M + f'translations/translation_{lang}.xml').iter('text')}
+         for lang in ('en', 'de')}
+L10N = TEXTS['en']
+assert TEXTS['en'].keys() == TEXTS['de'].keys()
+for key, text in L10N.items():
+    assert re.findall('%.', text) == re.findall('%.', TEXTS['de'][key]), key
+code = ''.join(open(os.path.join(d, f), errors='ignore').read() for d, _, fs in os.walk(M) for f in fs if f.endswith(('.lua', '.xml')) and 'translation' not in f)
+assert [k for k in L10N if k.startswith('fp_') and not re.match(r'fp_job\d', k) and k not in code] == []  # no unused texts
 SOURCES = [s.get('filename') for s in MODDESC.iter('sourceFile')]
 for path in ['modDesc.xml'] + ['gui/' + f for f in os.listdir(M + 'gui') if f.endswith('.xml')]:
     ET.parse(M + path)
@@ -40,7 +48,7 @@ g_currentMission={playerUserId=1,terrainSize=2048,missionInfo={savegameDirectory
 g_localPlayer={rootNode=1,getCurrentVehicle=noop}; getWorldTranslation=function() return 700,0,0 end
 MathUtil={vector2Length=function(a,b) return math.sqrt(a*a+b*b) end}; g_pixelSizeY=1/1080; lines={}; drawLine2D=function(a,b,c,d,t,r) table.insert(lines,r) end
 sent=0; g_server={broadcastEvent=function(_,e) sent=sent+1 if BROADCAST then e:writeStream(1) BROADCAST() end end}
-FILES={}; fileExists=function(p) return FILES[p]~=nil end
+FILES={}; createFolder=noop; fileExists=function(p) return FILES[p]~=nil end
 local X={}; X.__index=X
 XMLFile={create=function(_,p) return setmetatable({p=p,d={}},X) end,load=function(_,p) return setmetatable({p=p,d=FILES[p]},X) end}
 function X:setInt(k,v) assert(type(v)=="number") self.d[k]=v end; function X:setString(k,v) assert(type(v)=="string") self.d[k]=v end
@@ -70,10 +78,10 @@ ELEMENT = r'''function(cells) local e={cells=cells,absPosition={0,0},absSize={0,
  function e:moveCenter(x,y) self.moved={x,y} end return e end'''
 
 
-def new_game(setup=''):
+def new_game(setup='', texts=L10N):
     lua = LuaRuntime(unpack_returned_tuples=True)
     lua.execute(STUBS)
-    lua.globals().L10N = lua.table_from(L10N)
+    lua.globals().L10N = lua.table_from(texts)
     element = lua.eval(ELEMENT)
 
     def wire(path, controller):
@@ -141,7 +149,7 @@ s:onClickDown() assert(s.entryList.rows[1].name=="Lavender" and s.selectedIndex=
 d:onCropChanged(5) d:update(500) assert(d.jobList.rows[5].name=="Plant Crop: Lavender")
 -- save, wipe, load
 FSCareerMissionInfo.saveToXMLFile({isValid=true,savegameDirectory="s"})
-S.reset() S.load("s/cropPrepPlanner.xml") d:refresh()
+S.reset() S.load("s/FS25_CropPrepPlanner/cropPrepPlanner.xml") d:refresh()
 assert(d.jobList.rows[2].status=="To do" and d.jobList.rows[5].name=="Plant Crop: Lavender" and d.jobList.rows[8].name=="Mulch" and S.farms[1].nextJobId==10)
 -- removals clean plans; clear works; lists are capped
 s:onListSelectionChanged(nil,1,1) s:onClickRemove() assert(S.farms[1].plans[7].crop=="")
@@ -153,6 +161,23 @@ d:onFrameClose() assert(not d.isShown)
 FARM_OF[1]=0 d:onFrameOpen() assert(d.hintText.text==L10N.fp_noFarm) n=sent d:onClickStatus() assert(sent==n)
 FARM_OF[1]=1 farmChanged() assert(d.hintText.text==L10N.fp_hint)
 FIELDS={} d:refresh() assert(d.fieldId==nil and d.hintText.text==L10N.fp_noFields) d:onClickStatus() d:onCropChanged(1) d:onClickClear() d:centerMapOnField() d:onDrawPostIngameMap(nil,MAP)
+''')
+
+# --- German: default jobs are translated, typed ones are not, and either name counts as taken ---
+new_game(texts=TEXTS['de']).execute(r'''
+CropPrepPlanner.open() local d,s=CropPrepPlanner.page,CropPrepPlanner.settingsDialog d:onClickSettings()
+TYPED="Mulch"; s:onClickAdd() assert(d.jobList.rows[1].name=="Pflügen" and s.entryList.rows[9].name=="Mulch")
+TYPED="Walzen"; s:onClickAdd() TYPED="Roll"; s:onClickAdd() assert(#s.entryList.rows==9)
+''')
+
+# --- savegames: old location still loads, and nothing is written until the planner is used ---
+new_game().execute(r'''
+local S,save=CropPrepPlannerStore,FSCareerMissionInfo.saveToXMLFile
+save({isValid=true,savegameDirectory="s"}) assert(next(FILES)==nil)
+S.apply(1,S.ACTION.SET_JOB,7,1,"1") S.save("s/cropPrepPlanner.xml") S.reset()
+CropPrepPlanner:loadMap() assert(S.farms[1].plans[7].jobs[1]==1)
+S.apply(1,S.ACTION.SET_JOB,7,1,"2") save({isValid=true,savegameDirectory="s"})
+CropPrepPlanner:loadMap() assert(S.farms[1].plans[7].jobs[1]==2)
 ''')
 
 # --- multiplayer: a dedicated server, two players on farm 1, one on farm 2, and a late joiner on farm 1 ---
@@ -218,7 +243,7 @@ for lua in (server, anna, ben, dan):
     lua.execute('local f=CropPrepPlannerStore.farms[1] assert(#f.jobs==9 and f.jobs[9].name=="Mulch" and f.plans[2].jobs[2]==1 and f.plans[7].jobs[9]==1 and f.plans[7].jobs[1]==2 and f.plans[7].crop=="WHEAT")')
 assert dan.execute(seen) == 'Done,Plant Crop: Wheat'
 # the server saves for everyone
-server.execute('FSCareerMissionInfo.saveToXMLFile({isValid=true,savegameDirectory="s"}) CropPrepPlannerStore.reset() CropPrepPlannerStore.load("s/cropPrepPlanner.xml") assert(CropPrepPlannerStore.farms[1].plans[7].jobs[1]==2)')
+server.execute('FSCareerMissionInfo.saveToXMLFile({isValid=true,savegameDirectory="s"}) CropPrepPlannerStore.reset() CropPrepPlannerStore.load("s/FS25_CropPrepPlanner/cropPrepPlanner.xml") assert(CropPrepPlannerStore.farms[1].plans[7].jobs[1]==2)')
 
 # --- the server only accepts valid changes, for the sender's own farm ---
 server.execute(r'''

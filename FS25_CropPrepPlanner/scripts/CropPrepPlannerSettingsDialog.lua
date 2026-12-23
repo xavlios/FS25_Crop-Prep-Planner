@@ -73,7 +73,7 @@ end
 function CropPrepPlannerSettingsDialog:populateCellForItemInSection(list, section, index, cell)
     local entry = self:getEntries()[index]
     cell:getAttribute("number"):setText(tostring(index))
-    cell:getAttribute("name"):setText(self.showsJobs and entry.name or entry)
+    cell:getAttribute("name"):setText(self.showsJobs and CropPrepPlannerStore.getJobTitle(entry) or entry)
 end
 
 function CropPrepPlannerSettingsDialog:onListSelectionChanged(list, section, index)
@@ -120,7 +120,7 @@ function CropPrepPlannerSettingsDialog:onClickRemove()
         else
             CropPrepPlanner.request(CropPrepPlannerStore.ACTION.REMOVE_CROP, 0, 0, entry)
         end
-    end, self, string.format(g_i18n:getText("fp_confirmRemove"), isJob and entry.name or entry))
+    end, self, string.format(g_i18n:getText("fp_confirmRemove"), isJob and CropPrepPlannerStore.getJobTitle(entry) or entry))
 end
 
 function CropPrepPlannerSettingsDialog:moveSelected(isUp)

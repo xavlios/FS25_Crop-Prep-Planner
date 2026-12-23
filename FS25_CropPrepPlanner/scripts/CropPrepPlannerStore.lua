@@ -97,6 +97,14 @@ function CropPrepPlannerStore.getCropTitle(state, key)
     return nil
 end
 
+-- The default jobs are shown in the player's own language, added jobs as they were typed.
+function CropPrepPlannerStore.getJobTitle(job)
+    if job.id <= #CropPrepPlannerStore.DEFAULT_JOBS then
+        return g_i18n:getText("fp_job" .. job.id)
+    end
+    return job.name
+end
+
 function CropPrepPlannerStore.countTodo(plan)
     local count = 0
     for _, status in pairs(plan ~= nil and plan.jobs or {}) do
@@ -161,8 +169,8 @@ function CropPrepPlannerStore.canAdd(state, listName, text)
     end
     local taken = listName == "jobs" and state.jobs or CropPrepPlannerStore.getCropOptions(state)
     for _, entry in ipairs(taken) do
-        if string.lower(entry.name or entry.title) == string.lower(name)
-            or string.lower(entry.key or "") == string.lower(name) then
+        local title = listName == "jobs" and CropPrepPlannerStore.getJobTitle(entry) or entry.title
+        if string.lower(title) == string.lower(name) or string.lower(entry.key or entry.name) == string.lower(name) then
             return false
         end
     end

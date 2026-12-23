@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<l10n>
+    <texts>
+        <text name="input_CROP_PREP_PLANNER_OPEN" text="Open Crop Prep Planner"/>
+        <text name="fp_title" text="Crop Prep Planner"/>
+        <text name="fp_settingsTitle" text="Crop Prep Planner Settings"/>
+        <text name="fp_field" text="Field"/>
+        <text name="fp_crop" text="Crop"/>
+        <text name="fp_list" text="List to edit"/>
+        <text name="fp_job" text="Job"/>
+        <text name="fp_status" text="Status"/>
+        <text name="fp_name" text="Name"/>
+        <text name="fp_statusTodo" text="To do"/>
+        <text name="fp_statusDone" text="Done"/>
+        <text name="fp_noCrop" text="No crop chosen"/>
+        <text name="fp_fieldName" text="Field %s (%s)"/>
+        <text name="fp_owned" text="owned"/>
+        <text name="fp_todoCount" text="%d to do"/>
+        <text name="fp_listJobs" text="Jobs"/>
+        <text name="fp_listCrops" text="Added crops"/>
+        <text name="fp_btnStatus" text="Change status"/>
+        <text name="fp_btnClear" text="Clear field"/>
+        <text name="fp_btnSettings" text="Settings"/>
+        <text name="fp_btnAdd" text="Add"/>
+        <text name="fp_btnRemove" text="Remove"/>
+        <text name="fp_btnUp" text="Move up"/>
+        <text name="fp_btnDown" text="Move down"/>
+        <text name="fp_btnBack" text="Back"/>
+        <text name="fp_askJob" text="Name of the new job"/>
+        <text name="fp_askCrop" text="Name of the crop to add"/>
+        <text name="fp_confirmRemove" text="Remove &quot;%s&quot;? It is also removed from every field plan."/>
+        <text name="fp_confirmClear" text="Clear all jobs and the crop for this field?"/>
+        <text name="fp_nameRejected" text="That name is already in the list, or the list is full."/>
+        <text name="fp_hint" text="Click a field on the map to select it. Green outline: selected field. Orange outline: jobs left to do."/>
+        <text name="fp_noFields" text="This map has no fields."/>
+        <text name="fp_noFarm" text="Join a farm to use the Crop Prep Planner."/>
+        <text name="fp_job1" text="Plow"/>
+        <text name="fp_job2" text="Lime (pH)"/>
+        <text name="fp_job3" text="Crop Cover"/>
+        <text name="fp_job4" text="Cultivate"/>
+        <text name="fp_job5" text="Plant Crop"/>
+        <text name="fp_job6" text="Fertilize (Nitrogen)"/>
+        <text name="fp_job7" text="Roll"/>
+        <text name="fp_job8" text="Weeding"/>
+    </texts>
+</l10n>
