@@ -27,6 +27,7 @@
     </Profile>
     <Profile name="cropPrepPlannerCell" extends="baseReference" with="anchorStretchingYLeft">
         <textSize value="17px"/>
+        <textBold value="true"/>
         <textAlignment value="left"/>
         <textColor value="$preset_fs25_colorMainLight"/>
         <textSelectedColor value="0 0 0 1"/>

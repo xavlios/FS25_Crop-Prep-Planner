@@ -42,12 +42,12 @@ The default jobs, in order:
 
 Choose **Settings** at the bottom of the page.
 
-![The settings window with the job list being reordered](docs/images/settings.png)
-
-*This image is an illustration. The window looks a little different in the game.*
+![In-game screenshot of the settings window with the eight default jobs](docs/images/settings.png)
 
 - **Jobs:** add, remove, or move jobs up and down.
-- **Added crops:** add a crop the mod missed. It shows up in the crop list for every field. This is only a label and does not make the crop plantable on the map.
+- **Added crops:** switch **List to edit** to **Added crops** and choose **Add** to type in a crop the mod missed. It shows up in the crop list for every field. This is only a label and does not make the crop plantable on the map.
+
+![In-game screenshot of the window for typing the name of a crop to add](docs/images/add-crop.png)
 
 ## Saves and multiplayer
 
