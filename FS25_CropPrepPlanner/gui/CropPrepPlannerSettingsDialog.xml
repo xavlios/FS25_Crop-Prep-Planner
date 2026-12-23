@@ -2,7 +2,8 @@
 <GUI onOpen="onOpen" onClose="onClose" onCreate="onCreate">
     <GuiElement profile="newLayer"/>
     <Bitmap profile="dialogFullscreenBg" id="dialogBg"/>
-    <GuiElement profile="dialogBg" id="dialogElement" size="900px 800px">
+    <!-- the base game profile draws a blue line under the window, a leftover from FS22 -->
+    <GuiElement profile="dialogBg" id="dialogElement" size="900px 800px" hasFrame="false">
         <ThreePartBitmap profile="fs25_dialogBgMiddle"/>
         <ThreePartBitmap profile="fs25_dialogBgTop"/>
         <ThreePartBitmap profile="fs25_dialogBgBottom"/>
